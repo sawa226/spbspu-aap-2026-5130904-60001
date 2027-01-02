@@ -8,6 +8,8 @@ namespace zahovaev {
   public:
     Polygon(point_t p1, point_t p2, point_t p3);
     Polygon(point_t* points, size_t size);
+    Polygon(const Polygon& rhs);
+    Polygon* clone() const override;
     ~Polygon();
 
     double getArea() const override;
@@ -18,6 +20,7 @@ namespace zahovaev {
   private:
     void checkOverflowInAreaCounter(size_t i2, size_t i1 = 0) const;
     void isCanScale(double k, size_t i) const;
+
     double polygonArea() const;
     point_t polygonCenter() const;
     point_t center_;
@@ -27,4 +30,5 @@ namespace zahovaev {
     double area_;
   };
 }
+
 #endif

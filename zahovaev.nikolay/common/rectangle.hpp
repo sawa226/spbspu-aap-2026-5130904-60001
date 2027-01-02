@@ -6,7 +6,9 @@ namespace zahovaev {
   class Rectangle: public Shape {
   public:
     Rectangle(point_t center, double width, double height);
+    Rectangle(const Rectangle& rhs);
     ~Rectangle() = default;
+    Rectangle* clone() const override;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
